@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DM 그룹 평가 플랫폼 · 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f7f7f5;--bg3:#f0efeb;--text:#1a1a18;--text2:#5a5a56;--text3:#9a9a94;--border:rgba(0,0,0,.10);--border2:rgba(0,0,0,.18);--purple:#534AB7;--pl:#EEEDFE;--pm:#7F77DD;--teal:#1D9E75;--tl:#E1F5EE;--amber:#BA7517;--al:#FAEEDA;--red:#791F1F;--rl:#FCEBEB;--green:#27500A;--gl:#EAF3DE;--bl:#E6F1FB;--r:10px;--rl2:14px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg3);color:var(--text);font-size:14px;line-height:1.6;}
+input,select,textarea,button{font-family:inherit;}
+.hide{display:none!important;}
+
+#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;}
+.lcard{background:var(--bg);border:1px solid var(--border);border-radius:var(--rl2);padding:2.25rem;width:100%;max-width:380px;box-shadow:0 4px 24px rgba(0,0,0,.07);}
+.l-brand{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;}
+.l-icon{width:38px;height:38px;background:var(--purple);border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.l-icon svg{width:18px;height:18px;stroke:white;fill:none;}
+.l-title{font-size:15px;font-weight:700;}
+.l-sub{font-size:11px;color:var(--text3);}
+.rtabs{display:flex;gap:5px;padding:4px;background:var(--bg2);border-radius:var(--r);margin-bottom:1.5rem;}
+.rtab{flex:1;padding:8px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:transparent;color:var(--text2);transition:.15s;}
+.rtab.active{background:var(--bg);color:var(--purple);box-shadow:0 1px 5px rgba(0,0,0,.09);}
+.fld{margin-bottom:12px;}
+.fld label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;}
+.fld input{width:100%;padding:9px 12px;border:1px solid var(--border2);border-radius:var(--r);font-size:13px;background:var(--bg);color:var(--text);outline:none;transition:.15s;}
+.fld input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(83,74,183,.1);}
+.l-btn{width:100%;padding:10px;background:var(--purple);color:white;border:none;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;transition:.15s;}
+.l-btn:hover{background:#3C3489;}
+.l-err{font-size:12px;color:#c0392b;min-height:18px;margin-top:8px;}
+.demo-box{margin-top:1rem;padding:10px 12px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);}
+.demo-ttl{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.demo-row{font-size:11px;color:var(--text2);margin-bottom:3px;display:flex;align-items:center;gap:6px;}
+.db{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;}
+.dba{background:var(--pl);color:var(--purple);}
+.dbc{background:var(--al);color:var(--amber);}
+
+#app-screen{display:flex;min-height:100vh;}
+.sb{width:220px;flex-shrink:0;background:var(--bg);border-right:1px solid var(--border);padding:1.25rem 1rem;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.sb-brand{padding:4px 8px 12px;border-bottom:1px solid var(--border);margin-bottom:10px;}
+.sb-brand h2{font-size:13px;font-weight:700;}
+.sb-brand p{font-size:11px;color:var(--text3);}
+.sb-user{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r);background:var(--bg2);margin-bottom:8px;}
+.sb-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.sb-nm{font-size:12px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sb-rb{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;}
+.sec-lbl{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;padding:0 8px;margin:10px 0 4px;}
+.nav{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r);cursor:pointer;font-size:13px;color:var(--text2);transition:.15s;border:none;background:transparent;width:100%;text-align:left;font-weight:500;}
+.nav:hover{background:var(--bg2);color:var(--text);}
+.nav.active{background:var(--pl);color:var(--purple);font-weight:700;}
+.nav svg{width:15px;height:15px;flex-shrink:0;}
+.sb-lo{margin-top:auto;padding-top:12px;}
+.lo-btn{width:100%;padding:7px;font-size:12px;color:var(--text3);background:transparent;border:1px solid var(--border2);border-radius:var(--r);cursor:pointer;transition:.15s;}
+.lo-btn:hover{background:var(--bg2);}
+
+.main{flex:1;padding:2rem;overflow:auto;min-width:0;}
+.page{display:none;}.page.active{display:block;}
+.pg-hd{margin-bottom:1.5rem;}
+.pg-title{font-size:20px;font-weight:700;margin-bottom:3px;}
+.pg-sub{font-size:13px;color:var(--text2);}
+
+.btn{padding:8px 14px;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg);color:var(--text);font-size:12px;font-weight:600;cursor:pointer;transition:.15s;}
+.btn:hover{background:var(--bg2);}
+.btn.primary{background:var(--purple);color:white;border-color:var(--purple);}
+.btn.primary:hover{background:#3C3489;}
+.btn.teal{background:var(--tl);color:#085041;border-color:#5DCAA5;}
+.btn.teal:hover{background:#9FE1CB;}
+.btn.amber{background:var(--al);color:var(--amber);border-color:#FAC775;}
+.btn.amber:hover{background:#FAC775;}
+.btn.danger{background:var(--rl);color:var(--red);border-color:#F09595;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;display:inline-block;}
+.bs{background:var(--pl);color:var(--purple);}
+.bj{background:var(--tl);color:#085041;}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--rl2);padding:1.25rem 1.5rem;}
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;}
+.action-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px;}
+.sec-div{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin:1.25rem 0 8px;display:flex;align-items:center;gap:8px;}
+.sec-div::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.5rem;}
+.stat-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--rl2);padding:1rem 1.25rem;}
+.stat-lbl{font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+.stat-val{font-size:26px;font-weight:700;}
+
+.tbl-wrap{background:var(--bg);border:1px solid var(--border);border-radius:var(--rl2);overflow:hidden;margin-bottom:1rem;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{font-size:11px;font-weight:700;color:var(--text3);text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--bg2);text-transform:uppercase;letter-spacing:.04em;}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg2);}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:200;padding:1rem;}
+.modal{background:var(--bg);border-radius:var(--rl2);padding:1.75rem;width:100%;max-width:500px;box-shadow:0 8px 40px rgba(0,0,0,.18);max-height:90vh;overflow-y:auto;}
+.modal-ttl{font-size:16px;font-weight:700;margin-bottom:1.25rem;}
+.mrow{margin-bottom:12px;}
+.mlbl{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;}
+.mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:1.25rem;}
+
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;}
+.pill::before{content:'';width:6px;height:6px;border-radius:50%;display:inline-block;}
+.p-wait{background:var(--bg2);color:var(--text3);}.p-wait::before{background:var(--text3);}
+.p-sent{background:var(--bl);color:#0C447C;}.p-sent::before{background:#378ADD;}
+.p-done{background:var(--gl);color:var(--green);}.p-done::before{background:var(--teal);}
+
+.prog-w{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text3);}
+.prog-t{flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.prog-f{height:100%;background:var(--pm);border-radius:3px;transition:width .3s;}
+
+.code-badge{font-size:11px;font-family:monospace;background:var(--bg2);border:1px solid var(--border2);padding:3px 8px;border-radius:6px;color:var(--text2);letter-spacing:.04em;white-space:nowrap;}
+
+/* assign modal */
+.assign-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:280px;overflow-y:auto;padding:2px;margin-bottom:12px;}
+.achip{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1.5px solid var(--border2);border-radius:var(--r);cursor:pointer;transition:.15s;background:var(--bg);}
+.achip:hover{border-color:var(--pm);background:var(--pl);}
+.achip.sel{border-color:var(--purple);background:var(--pl);}
+.achip.sel .acnm{color:var(--purple);font-weight:700;}
+.acav{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+.acnm{font-size:12px;font-weight:500;}
+.acti{font-size:10px;color:var(--text3);}
+.acck{margin-left:auto;width:16px;height:16px;border-radius:50%;background:var(--purple);display:none;align-items:center;justify-content:center;flex-shrink:0;}
+.achip.sel .acck{display:flex;}
+
+/* client detail */
+.cl-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--rl2);padding:1.25rem 1.5rem;margin-bottom:12px;}
+.cl-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:12px;}
+.cl-am-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);margin-bottom:6px;}
+
+/* eval form */
+.eval-banner{background:var(--al);border:1px solid #FAC775;border-radius:var(--rl2);padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;}
+.ebav{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0;}
+.ebinfo h3{font-size:15px;font-weight:700;color:#633806;}
+.ebinfo p{font-size:12px;color:var(--amber);margin-top:2px;}
+.crit-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--rl2);padding:1.25rem 1.5rem;margin-bottom:12px;}
+.crit-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;}
+.crit-nm{font-size:15px;font-weight:700;}
+.w-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--bg2);color:var(--text2);}
+.crit-desc{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.5;}
+.sg-wrap{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;padding:10px 12px;background:var(--bg2);border-radius:var(--r);}
+.sg-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);}
+.sn{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.sn5{background:#534AB7;color:white;}.sn4{background:#AFA9EC;color:white;}.sn3{background:#e0e0d8;color:#555;}.sn2{background:var(--al);color:#633806;}.sn1{background:var(--rl);color:var(--red);}
+.stars{display:flex;gap:6px;margin-bottom:4px;}
+.star{width:32px;height:32px;cursor:pointer;color:#ddd;font-size:28px;line-height:32px;text-align:center;user-select:none;transition:.1s;}
+.star.on{color:#EF9F27;}
+.star:hover{transform:scale(1.15);color:#EF9F27;}
+.starlbl{font-size:12px;color:var(--text3);margin-bottom:8px;}
+.cbox{width:100%;border:1px solid var(--border2);border-radius:var(--r);padding:10px 12px;font-size:13px;color:var(--text);background:var(--bg);resize:vertical;min-height:56px;outline:none;transition:.15s;}
+.cbox:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(83,74,183,.1);}
+.cbox::placeholder{color:var(--text3);}
+.rbar-row{display:flex;align-items:center;gap:10px;font-size:12px;margin-bottom:7px;}
+.rbar-nm{width:110px;color:var(--text2);flex-shrink:0;}
+.bar-t{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.bar-f{height:100%;border-radius:3px;transition:width .5s;}
+.rbar-v{width:28px;text-align:right;font-weight:700;font-size:12px;}
+.sum-banner{background:var(--pl);border:1px solid #AFA9EC;border-radius:var(--rl2);padding:1rem 1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--purple);}
+.done-wrap{text-align:center;padding:4rem 2rem;}
+.done-icon{width:64px;height:64px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;}
+
+/* code preview */
+.code-preview{background:var(--pl);border:1px solid #AFA9EC;border-radius:var(--r);padding:10px 12px;margin-top:10px;}
+.code-preview-ttl{font-size:11px;font-weight:700;color:var(--purple);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;}
+.code-row{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--bg);border-radius:7px;margin-bottom:4px;}
+
+@media(max-width:640px){
+  .sidebar,.sb{width:100%;height:auto;position:static;}
+  .main{padding:1rem;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .assign-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="lcard">
+    <div class="l-brand">
+      <div class="l-icon"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+      <div><div class="l-title">Digital Manufacturing 그룹</div><div class="l-sub">컨설팅 평가 플랫폼 · 2026</div></div>
+    </div>
+    <div class="rtabs">
+      <button class="rtab active" onclick="setTab('admin')" id="rt-admin">그룹장 로그인</button>
+      <button class="rtab" onclick="setTab('client')" id="rt-client">고객 평가 접속</button>
+    </div>
+    <div id="lform"></div>
+    <div class="l-err" id="l-err"></div>
+  </div>
+</div>
+
+<div id="app-screen" class="hide">
+  <div class="sb">
+    <div class="sb-brand"><h2>DM 그룹 평가</h2><p>2026년 상시평가 플랫폼</p></div>
+    <div class="sb-user">
+      <div class="sb-av" id="sb-av"></div>
+      <div style="flex:1;min-width:0;">
+        <div class="sb-nm" id="sb-nm"></div>
+        <div class="sb-rb" id="sb-rb"></div>
+      </div>
+    </div>
+    <div id="sb-nav"></div>
+    <div class="sb-lo"><button class="lo-btn" onclick="doLogout()">로그아웃</button></div>
+  </div>
+  <div class="main" id="main"></div>
+</div>
+<div id="mc"></div>
+
+<script>
+const ADMIN={id:'admin',pw:'admin123',role:'admin',name:'그룹장'};
+let MEMBERS=[
+  {id:1,name:'김태우',title:'Consulting Director',level:'director',color:'#EEEDFE',tc:'#534AB7'},
+  {id:2,name:'정윤영',title:'Consulting Sr. Manager',level:'senior',color:'#E1F5EE',tc:'#0F6E56'},
+  {id:3,name:'김다영',title:'Consulting Manager',level:'manager',color:'#FBEAF0',tc:'#993556'},
+  {id:4,name:'민순웅',title:'Consulting Manager',level:'manager',color:'#FAEEDA',tc:'#854F0B'},
+  {id:5,name:'서유빈',title:'Consulting Manager',level:'manager',color:'#FAECE7',tc:'#993C1D'},
+  {id:6,name:'김범수',title:'Senior Consultant',level:'junior',color:'#E6F1FB',tc:'#185FA5'},
+  {id:7,name:'노한남',title:'Senior Consultant',level:'junior',color:'#EAF3DE',tc:'#27500A'},
+  {id:8,name:'민경환',title:'Senior Consultant',level:'junior',color:'#FCEBEB',tc:'#791F1F'},
+  {id:9,name:'임형진',title:'Senior Consultant',level:'junior',color:'#EEEDFE',tc:'#534AB7'},
+  {id:10,name:'최준형',title:'Senior Consultant',level:'junior',color:'#FAEEDA',tc:'#854F0B'},
+  {id:11,name:'유동훈',title:'Consultant',level:'junior',color:'#E1F5EE',tc:'#0F6E56'},
+  {id:12,name:'황민아',title:'Consultant',level:'junior',color:'#FBEAF0',tc:'#993556'},
+];
+
+// 고객 1명이 여러 그룹원을 평가 가능 → assignedMembers[]
+let CLIENTS=[
+  {id:'CL001',name:'박현수',company:'현대자동차',email:'park.h@hyundai.com',projectName:'스마트팩토리 컨설팅',
+   assignedMembers:[
+     {memberId:2,evalCode:'DM-JY-001',status:'done',scores:{input:4,perf:5,strategy:4,biz:3},comments:{perf:'매우 전문적이고 실행력이 뛰어났습니다.'}},
+     {memberId:6,evalCode:'DM-KB-001',status:'sent',scores:{},comments:{}}
+   ]},
+  {id:'CL002',name:'이지영',company:'삼성전자',email:'lee.j@samsung.com',projectName:'DX 전략수립',
+   assignedMembers:[{memberId:3,evalCode:'DM-KD-001',status:'sent',scores:{},comments:{}}]},
+  {id:'CL003',name:'최민호',company:'LG전자',email:'choi.m@lg.com',projectName:'제조혁신 로드맵',
+   assignedMembers:[
+     {memberId:3,evalCode:'DM-KD-002',status:'pending',scores:{},comments:{}},
+     {memberId:4,evalCode:'DM-MS-001',status:'pending',scores:{},comments:{}}
+   ]},
+];
+
+const CRITERIA=[
+  {id:'input',name:'프로젝트 투입률',bar:'#534AB7',desc:'프로젝트 참여도 및 헌신도',scores:['70% 미만','70% 이상','75% 이상','80% 이상','85% 이상']},
+  {id:'perf',name:'성과 품질',bar:'#1D9E75',desc:'산출물 품질 및 목표 달성도',scores:['기대 이하','노력 필요','기대 충족','기대 상회','탁월한 성과']},
+  {id:'strategy',name:'전략적 기여',bar:'#378ADD',desc:'인사이트 제공 및 전략 방향 제시',scores:['기여 없음','낮은 기여','보통','높은 기여','매우 높은 기여']},
+  {id:'biz',name:'고객 커뮤니케이션',bar:'#D85A30',desc:'소통 명확성 및 고객 니즈 파악',scores:['매우 미흡','미흡','보통','우수','매우 우수']},
+];
+const LW={director:{input:.2,perf:.3,strategy:.2,biz:.3},senior:{input:.2,perf:.3,strategy:.2,biz:.3},manager:{input:.3,perf:.3,strategy:.2,biz:.2},junior:{input:.4,perf:.3,strategy:.2,biz:.1}};
+const SL=['','매우 미흡','미흡','보통','우수','매우 우수'];
+const AV=[{c:'#EEEDFE',t:'#534AB7'},{c:'#E1F5EE',t:'#0F6E56'},{c:'#FBEAF0',t:'#993556'},{c:'#FAEEDA',t:'#854F0B'},{c:'#FAECE7',t:'#993C1D'},{c:'#E6F1FB',t:'#185FA5'}];
+
+let CU=null, loginRole='admin', nextCN=4;
+
+function ini(n){return n?n.slice(0,2):'??';}
+function calcScore(am){
+  if(!am.scores||!Object.keys(am.scores).length) return null;
+  const m=MEMBERS.find(x=>x.id===am.memberId); if(!m) return null;
+  const w=LW[m.level]; let t=0;
+  CRITERIA.forEach(c=>{t+=(am.scores[c.id]||0)*(w[c.id]||0);}); return t;
+}
+function genCode(memberId){
+  const m=MEMBERS.find(x=>x.id===memberId); if(!m) return 'DM-XX-001';
+  const initials=(m.name[0]||'X')+(m.name[1]||'X');
+  const count=CLIENTS.flatMap(c=>c.assignedMembers).filter(am=>am.memberId===memberId).length+1;
+  return `DM-${initials}-${String(count).padStart(3,'0')}`;
+}
+function spill(s){
+  return {pending:`<span class="pill p-wait">대기중</span>`,sent:`<span class="pill p-sent">발송됨</span>`,done:`<span class="pill p-done">완료</span>`}[s]||'';
+}
+function allCodes(){return CLIENTS.flatMap(c=>c.assignedMembers.map(am=>({clientId:c.id,code:am.evalCode,am})));}
+
+/* AUTH */
+function setTab(r){
+  loginRole=r;
+  ['admin','client'].forEach(x=>document.getElementById('rt-'+x).classList.toggle('active',x===r));
+  renderLF();
+}
+function renderLF(){
+  const el=document.getElementById('lform');
+  if(loginRole==='admin'){
+    el.innerHTML=`
+      <div class="fld"><label>아이디</label><input type="text" id="lid" placeholder="admin" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="fld"><label>비밀번호</label><input type="password" id="lpw" placeholder="비밀번호" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="l-btn" onclick="doLogin()">로그인</button>
+      <div class="demo-box"><div class="demo-ttl">테스트 계정</div>
+        <div class="demo-row"><span class="db dba">관리자</span>admin / admin123</div></div>`;
+  } else {
+    el.innerHTML=`
+      <div class="fld"><label>평가 코드</label><input type="text" id="lcode" placeholder="예: DM-JY-001" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="l-btn" onclick="doLogin()">평가 시작</button>
+      <div class="demo-box"><div class="demo-ttl">테스트 코드</div>
+        <div class="demo-row"><span class="db dbc">완료</span>DM-JY-001</div>
+        <div class="demo-row"><span class="db dbc">발송됨</span>DM-KB-001 · DM-KD-001</div>
+        <div class="demo-row"><span class="db dbc">대기중</span>DM-KD-002 · DM-MS-001</div>
+      </div>`;
+  }
+}
+function doLogin(){
+  document.getElementById('l-err').textContent='';
+  if(loginRole==='admin'){
+    const id=document.getElementById('lid')?.value.trim(), pw=document.getElementById('lpw')?.value;
+    if(id===ADMIN.id&&pw===ADMIN.pw){CU={...ADMIN};go();}
+    else document.getElementById('l-err').textContent='아이디 또는 비밀번호가 올바르지 않습니다.';
+  } else {
+    const code=document.getElementById('lcode')?.value.trim();
+    const found=allCodes().find(x=>x.code===code);
+    if(found){
+      const c=CLIENTS.find(x=>x.id===found.clientId);
+      CU={role:'client',name:c.name,company:c.company,clientId:c.id,evalCode:code}; go();
+    } else document.getElementById('l-err').textContent='유효하지 않은 평가 코드입니다.';
+  }
+}
+function doLogout(){CU=null;document.getElementById('app-screen').classList.add('hide');document.getElementById('login-screen').classList.remove('hide');document.getElementById('l-err').textContent='';renderLF();}
+function go(){
+  document.getElementById('login-screen').classList.add('hide');
+  document.getElementById('app-screen').classList.remove('hide');
+  shell(); showPage(CU.role==='admin'?'dash':'ceval');
+}
+function shell(){
+  const u=CU;
+  const av=document.getElementById('sb-av');
+  av.style.cssText=`background:${u.role==='admin'?'#EEEDFE':'#FAEEDA'};color:${u.role==='admin'?'#534AB7':'#633806'};width:30px;height:30px;font-size:11px;`;
+  av.textContent=u.role==='admin'?'관리':ini(u.name);
+  document.getElementById('sb-nm').textContent=u.role==='admin'?'그룹장':u.name+' · '+u.company;
+  const rb=document.getElementById('sb-rb');rb.textContent=u.role==='admin'?'그룹장':'고객';rb.className='sb-rb '+(u.role==='admin'?'dba':'dbc');
+  document.getElementById('sb-nav').innerHTML=u.role==='admin'?`
+    <div class="sec-lbl">그룹장 메뉴</div>
+    <button class="nav" onclick="showPage('dash')" id="nav-dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>대시보드</button>
+    <button class="nav" onclick="showPage('members')" id="nav-members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"/><path d="M19 8v6M22 11h-6"/></svg>그룹원 관리</button>
+    <button class="nav" onclick="showPage('clients')" id="nav-clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>고객 관리</button>
+    <button class="nav" onclick="showPage('codes')" id="nav-codes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10h8M8 14h5"/></svg>평가 코드</button>
+    <button class="nav" onclick="showPage('results')" id="nav-results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V9M12 17v-4M15 17v-7"/></svg>평가 결과</button>`
+  :`<div class="sec-lbl">고객 메뉴</div>
+    <button class="nav active" onclick="showPage('ceval')" id="nav-ceval"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>평가 진행</button>`;
+}
+function showPage(n){
+  document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
+  document.getElementById('nav-'+n)?.classList.add('active');
+  ({dash:rDash,members:rMembers,clients:rClients,codes:rCodes,results:rResults,ceval:rCeval})[n]?.(document.getElementById('main'));
+}
+
+/* MODAL */
+function openModal(html){closeModal();const ov=document.createElement('div');ov.className='overlay';ov.id='mov';ov.innerHTML=`<div class="modal">${html}</div>`;ov.addEventListener('click',e=>{if(e.target===ov)closeModal();});document.getElementById('mc').appendChild(ov);}
+function closeModal(){document.getElementById('mov')?.remove();}
+
+/* DASHBOARD */
+function rDash(el){
+  const allAM=CLIENTS.flatMap(c=>c.assignedMembers);
+  const sent=allAM.filter(am=>am.status!=='pending').length, done=allAM.filter(am=>am.status==='done').length;
+  const activeMIds=[...new Set(allAM.map(am=>am.memberId))].length;
+  el.innerHTML=`
+    <div class="pg-hd"><div class="pg-title">대시보드</div><div class="pg-sub">Digital Manufacturing 그룹 · 2026년 고객 평가 현황</div></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-lbl">등록 고객</div><div class="stat-val">${CLIENTS.length}명</div></div>
+      <div class="stat-card"><div class="stat-lbl">평가 진행 그룹원</div><div class="stat-val">${activeMIds}명</div></div>
+      <div class="stat-card"><div class="stat-lbl">평가표 발송</div><div class="stat-val">${sent}건</div></div>
+      <div class="stat-card"><div class="stat-lbl">평가 완료</div><div class="stat-val">${done}건</div></div>
+    </div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:10px;">그룹원별 평가 현황</div>
+    <div class="tbl-wrap">${MEMBERS.map(m=>{
+      const myAM=allAM.filter(am=>am.memberId===m.id), dc=myAM.filter(am=>am.status==='done').length;
+      const pct=myAM.length?Math.round(dc/myAM.length*100):0;
+      return`<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);">
+        <div class="avatar" style="background:${m.color};color:${m.tc};width:32px;height:32px;font-size:11px;">${ini(m.name)}</div>
+        <div style="flex:1;"><div style="font-size:13px;font-weight:700;">${m.name}</div><div style="font-size:11px;color:var(--text2);">${m.title}</div></div>
+        <div style="font-size:12px;color:var(--text2);width:70px;">${myAM.length}건 배정</div>
+        <div style="width:140px;" class="prog-w"><div class="prog-t"><div class="prog-f" style="width:${pct}%"></div></div><span>${dc}/${myAM.length}</span></div>
+      </div>`;}).join('')}</div>`;
+}
+
+/* MEMBERS */
+function rMembers(el){
+  el.innerHTML=`
+    <div class="pg-hd"><div class="pg-title">그룹원 관리</div><div class="pg-sub">평가 대상 그룹원을 관리합니다</div></div>
+    <div class="action-bar"><span style="font-size:13px;color:var(--text2);">총 <strong>${MEMBERS.length}명</strong></span><button class="btn primary" onclick="showAddMemberModal()">+ 그룹원 추가</button></div>
+    <div class="tbl-wrap"><table><thead><tr><th>이름</th><th>직함</th><th>레벨</th><th>배정 평가</th><th>완료율</th><th></th></tr></thead><tbody>
+    ${MEMBERS.map(m=>{
+      const myAM=CLIENTS.flatMap(c=>c.assignedMembers).filter(am=>am.memberId===m.id), dc=myAM.filter(am=>am.status==='done').length;
+      return`<tr>
+        <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="background:${m.color};color:${m.tc};width:28px;height:28px;font-size:10px;">${ini(m.name)}</div><span style="font-weight:700;">${m.name}</span></div></td>
+        <td style="color:var(--text2);">${m.title}</td>
+        <td><span class="badge ${m.level==='junior'?'bj':'bs'}">${m.level==='junior'?'Junior':'Senior'}</span></td>
+        <td>${myAM.length}건</td>
+        <td><div class="prog-w" style="max-width:120px;"><div class="prog-t"><div class="prog-f" style="width:${myAM.length?Math.round(dc/myAM.length*100):0}%"></div></div><span>${dc}/${myAM.length}</span></div></td>
+        <td><button class="btn danger" style="font-size:11px;padding:5px 9px;" onclick="delMember(${m.id})">삭제</button></td>
+      </tr>`;}).join('')}
+    </tbody></table></div>`;
+}
+function showAddMemberModal(){openModal(`
+  <div class="modal-ttl">그룹원 추가</div>
+  <div class="mrow"><div class="mlbl">이름</div><input class="cbox" style="min-height:auto;padding:9px 12px;" id="mm-n" placeholder="홍길동"></div>
+  <div class="mrow"><div class="mlbl">직함</div><input class="cbox" style="min-height:auto;padding:9px 12px;" id="mm-t" placeholder="Consulting Manager"></div>
+  <div class="mrow"><div class="mlbl">레벨</div><select class="cbox" style="min-height:auto;padding:9px 12px;" id="mm-l">
+    <option value="director">Director</option><option value="senior">Sr. Manager</option>
+    <option value="manager" selected>Manager</option><option value="junior">Junior</option>
+  </select></div>
+  <div class="mbtns"><button class="btn" onclick="closeModal()">취소</button><button class="btn primary" onclick="doAddMember()">추가</button></div>`);}
+function doAddMember(){
+  const n=document.getElementById('mm-n').value.trim(), t=document.getElementById('mm-t').value.trim(), l=document.getElementById('mm-l').value;
+  if(!n||!t){alert('이름과 직함을 입력하세요.');return;}
+  const p=AV[MEMBERS.length%AV.length];
+  MEMBERS.push({id:Math.max(...MEMBERS.map(m=>m.id))+1,name:n,title:t,level:l,color:p.c,tc:p.t});
+  closeModal(); rMembers(document.getElementById('main'));
+}
+function delMember(id){
+  if(!confirm('삭제 시 해당 그룹원의 모든 배정이 제거됩니다. 진행하시겠습니까?')) return;
+  MEMBERS=MEMBERS.filter(m=>m.id!==id);
+  CLIENTS.forEach(c=>{c.assignedMembers=c.assignedMembers.filter(am=>am.memberId!==id);});
+  rMembers(document.getElementById('main'));
+}
+
+/* CLIENTS — 핵심 기능 */
+function rClients(el){
+  el.innerHTML=`
+    <div class="pg-hd"><div class="pg-title">고객 관리</div><div class="pg-sub">고객을 등록하고 평가할 그룹원을 배정합니다. 배정 즉시 평가 코드가 자동 생성됩니다.</div></div>
+    <div class="action-bar"><span style="font-size:13px;color:var(--text2);">총 <strong>${CLIENTS.length}명</strong></span><button class="btn primary" onclick="showAddClientModal()">+ 고객 추가</button></div>
+    ${CLIENTS.map(c=>`
+      <div class="cl-card">
+        <div class="cl-hd">
+          <div>
+            <div style="font-size:15px;font-weight:700;">${c.name} <span style="font-size:13px;font-weight:400;color:var(--text2);">· ${c.company}</span></div>
+            <div style="font-size:12px;color:var(--text3);margin-top:2px;">${c.projectName} · <a href="mailto:${c.email}" style="color:var(--text3);">${c.email}</a></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button class="btn teal" style="font-size:11px;padding:5px 10px;" onclick="showAssignModal('${c.id}')">그룹원 배정 +</button>
+            <button class="btn danger" style="font-size:11px;padding:5px 10px;" onclick="delClient('${c.id}')">삭제</button>
+          </div>
+        </div>
+        ${c.assignedMembers.length===0
+          ?`<div style="padding:14px;text-align:center;color:var(--text3);font-size:13px;background:var(--bg2);border-radius:var(--r);border:1px dashed var(--border2);">배정된 그룹원이 없습니다 — 위 버튼을 눌러 그룹원을 배정하세요</div>`
+          :`<div>${c.assignedMembers.map(am=>{
+              const m=MEMBERS.find(x=>x.id===am.memberId); if(!m) return '';
+              return`<div class="cl-am-row">
+                <div class="avatar" style="background:${m.color};color:${m.tc};width:30px;height:30px;font-size:11px;">${ini(m.name)}</div>
+                <div style="flex:1;"><div style="font-size:13px;font-weight:600;">${m.name}</div><div style="font-size:11px;color:var(--text3);">${m.title}</div></div>
+                <span class="code-badge">${am.evalCode}</span>
+                ${spill(am.status)}
+                ${am.status==='pending'?`<button class="btn amber" style="font-size:11px;padding:4px 9px;" onclick="sendM('${c.id}',${am.memberId})">발송</button>`:''}
+                <button class="btn danger" style="font-size:11px;padding:4px 8px;" onclick="removeAssign('${c.id}',${am.memberId})">해제</button>
+              </div>`;}).join('')}</div>`}
+      </div>`).join('')}`;
+}
+
+function showAddClientModal(){openModal(`
+  <div class="modal-ttl">고객 추가</div>
+  <div class="mrow"><div class="mlbl">고객 담당자명</div><input class="cbox" style="min-height:auto;padding:9px 12px;" id="cn" placeholder="홍길동"></div>
+  <div class="mrow"><div class="mlbl">회사명</div><input class="cbox" style="min-height:auto;padding:9px 12px;" id="cc" placeholder="현대자동차"></div>
+  <div class="mrow"><div class="mlbl">이메일</div><input class="cbox" style="min-height:auto;padding:9px 12px;" type="email" id="ce" placeholder="hong@company.com"></div>
+  <div class="mrow"><div class="mlbl">프로젝트명</div><input class="cbox" style="min-height:auto;padding:9px 12px;" id="cp" placeholder="스마트팩토리 컨설팅"></div>
+  <div style="padding:10px 12px;background:var(--pl);border-radius:var(--r);font-size:12px;color:var(--purple);margin-top:4px;">고객 추가 후 그룹원 배정 버튼을 눌러 평가 대상 그룹원을 선택하면 평가 코드가 자동 생성됩니다.</div>
+  <div class="mbtns"><button class="btn" onclick="closeModal()">취소</button><button class="btn primary" onclick="doAddClient()">추가</button></div>`);}
+function doAddClient(){
+  const n=document.getElementById('cn').value.trim(), c=document.getElementById('cc').value.trim(),
+        e=document.getElementById('ce').value.trim(), p=document.getElementById('cp').value.trim();
+  if(!n||!c||!e||!p){alert('모든 항목을 입력하세요.');return;}
+  CLIENTS.push({id:'CL'+String(++nextCN).padStart(3,'0'),name:n,company:c,email:e,projectName:p,assignedMembers:[]});
+  closeModal(); rClients(document.getElementById('main'));
+}
+function delClient(cid){
+  if(!confirm('고객을 삭제하시겠습니까?')) return;
+  CLIENTS=CLIENTS.filter(c=>c.id!==cid); rClients(document.getElementById('main'));
+}
+
+function showAssignModal(cid){
+  const client=CLIENTS.find(c=>c.id===cid);
+  openModal(`
+    <div class="modal-ttl">그룹원 배정 — ${client.name} (${client.company})</div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.5;">평가할 그룹원을 선택하세요. 선택하면 <strong>평가 코드가 즉시 자동 생성</strong>됩니다. 이미 배정된 그룹원은 체크 해제로 배정을 취소할 수 있습니다.</div>
+    <div class="assign-grid" id="agrid">
+      ${MEMBERS.map(m=>{
+        const isSel=client.assignedMembers.some(am=>am.memberId===m.id);
+        return`<div class="achip ${isSel?'sel':''}" id="ac-${m.id}" onclick="toggleAssign('${cid}',${m.id})">
+          <div class="acav" style="background:${m.color};color:${m.tc};">${ini(m.name)}</div>
+          <div style="flex:1;min-width:0;"><div class="acnm">${m.name}</div><div class="acti">${m.title}</div></div>
+          <div class="acck"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><path d="M2 6l3 3 5-5"/></svg></div>
+        </div>`;}).join('')}
+    </div>
+    <div id="apreview"></div>
+    <div class="mbtns"><button class="btn primary" onclick="closeModal();rClients(document.getElementById('main'))">완료</button></div>`);
+  updatePreview(cid);
+}
+function toggleAssign(cid,mid){
+  const client=CLIENTS.find(c=>c.id===cid);
+  const idx=client.assignedMembers.findIndex(am=>am.memberId===mid);
+  if(idx>-1){
+    if(!confirm('배정을 해제하면 생성된 평가 코드가 무효화됩니다. 진행하시겠습니까?')) return;
+    client.assignedMembers.splice(idx,1);
+    document.getElementById('ac-'+mid)?.classList.remove('sel');
+  } else {
+    const code=genCode(mid);
+    client.assignedMembers.push({memberId:mid,evalCode:code,status:'pending',scores:{},comments:{}});
+    document.getElementById('ac-'+mid)?.classList.add('sel');
+  }
+  updatePreview(cid);
+}
+function updatePreview(cid){
+  const client=CLIENTS.find(c=>c.id===cid);
+  const pv=document.getElementById('apreview'); if(!pv) return;
+  if(!client.assignedMembers.length){pv.innerHTML='';return;}
+  pv.innerHTML=`<div class="code-preview">
+    <div class="code-preview-ttl">생성된 평가 코드</div>
+    ${client.assignedMembers.map(am=>{
+      const m=MEMBERS.find(x=>x.id===am.memberId); if(!m) return '';
+      return`<div class="code-row">
+        <div class="avatar" style="background:${m.color};color:${m.tc};width:22px;height:22px;font-size:9px;">${ini(m.name)}</div>
+        <span style="font-size:12px;font-weight:600;flex:1;">${m.name}</span>
+        <span class="code-badge">${am.evalCode}</span>
+        ${spill(am.status)}
+      </div>`;}).join('')}
+  </div>`;
+}
+function removeAssign(cid,mid){
+  if(!confirm('배정을 해제하시겠습니까?')) return;
+  CLIENTS.find(c=>c.id===cid).assignedMembers=CLIENTS.find(c=>c.id===cid).assignedMembers.filter(am=>am.memberId!==mid);
+  rClients(document.getElementById('main'));
+}
+function sendM(cid,mid){
+  const c=CLIENTS.find(x=>x.id===cid), am=c?.assignedMembers.find(x=>x.memberId===mid), m=MEMBERS.find(x=>x.id===mid);
+  if(!am||!m) return;
+  am.status='sent';
+  alert(`[메일 발송 시뮬레이션]\n수신: ${c.name} (${c.email})\n제목: [DM그룹] ${m.name}님 프로젝트 평가 요청\n\n평가 코드: ${am.evalCode}\n접속: https://yourname.github.io/dm-eval\n\n실제 배포 후 메일 API 연동 시 자동 발송됩니다.`);
+  rClients(document.getElementById('main'));
+}
+
+/* CODES */
+function rCodes(el){
+  const all=allCodes();
+  const pend=all.filter(x=>x.am.status==='pending').length, sent=all.filter(x=>x.am.status==='sent').length, done=all.filter(x=>x.am.status==='done').length;
+  el.innerHTML=`
+    <div class="pg-hd"><div class="pg-title">평가 코드 관리</div><div class="pg-sub">전체 평가 코드 현황 및 발송 상태를 한눈에 확인합니다</div></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-lbl">전체 코드</div><div class="stat-val">${all.length}개</div></div>
+      <div class="stat-card"><div class="stat-lbl">대기중</div><div class="stat-val" style="color:var(--text3);">${pend}개</div></div>
+      <div class="stat-card"><div class="stat-lbl">발송됨</div><div class="stat-val" style="color:#185FA5;">${sent}개</div></div>
+      <div class="stat-card"><div class="stat-lbl">완료</div><div class="stat-val" style="color:var(--teal);">${done}개</div></div>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>평가 코드</th><th>고객명</th><th>회사</th><th>평가 대상 그룹원</th><th>프로젝트</th><th>상태</th><th></th></tr></thead>
+      <tbody>${CLIENTS.flatMap(c=>c.assignedMembers.map(am=>{
+        const m=MEMBERS.find(x=>x.id===am.memberId);
+        return`<tr>
+          <td><span class="code-badge" style="font-size:12px;">${am.evalCode}</span></td>
+          <td style="font-weight:700;">${c.name}</td>
+          <td style="color:var(--text2);">${c.company}</td>
+          <td><div style="display:flex;align-items:center;gap:6px;">
+            <div class="avatar" style="background:${m?.color};color:${m?.tc};width:22px;height:22px;font-size:9px;">${ini(m?.name||'?')}</div>
+            <span>${m?.name||'—'}</span>
+          </div></td>
+          <td style="font-size:12px;color:var(--text2);">${c.projectName}</td>
+          <td>${spill(am.status)}</td>
+          <td>${am.status==='pending'?`<button class="btn amber" style="font-size:11px;padding:4px 9px;" onclick="sendM('${c.id}',${am.memberId});rCodes(document.getElementById('main'))">발송</button>`:'—'}</td>
+        </tr>`;
+      })).join('')}</tbody>
+    </table></div>`;
+}
+
+/* RESULTS */
+function rResults(el){
+  const doneAM=CLIENTS.flatMap(c=>c.assignedMembers.filter(am=>am.status==='done').map(am=>({...am,client:c})));
+  const msc={};
+  doneAM.forEach(am=>{const s=calcScore(am);if(s===null)return;if(!msc[am.memberId])msc[am.memberId]=[];msc[am.memberId].push(s);});
+  const allAvgs=Object.values(msc).map(a=>a.reduce((x,y)=>x+y)/a.length);
+  const teamAvg=allAvgs.length?allAvgs.reduce((a,b)=>a+b)/allAvgs.length:0;
+  el.innerHTML=`
+    <div class="pg-hd"><div class="pg-title">평가 결과</div><div class="pg-sub">고객으로부터 수집된 평가 결과를 확인합니다</div></div>
+    ${doneAM.length?`<div class="sum-banner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><strong>${doneAM.length}건</strong>&nbsp;완료 · 팀 평균&nbsp;<strong>${teamAvg.toFixed(2)} / 5.00</strong></div>`:''}
+    ${MEMBERS.map(m=>{
+      const md=doneAM.filter(am=>am.memberId===m.id); if(!md.length) return '';
+      const sc=md.map(am=>calcScore(am)).filter(x=>x!==null), avg=sc.length?sc.reduce((a,b)=>a+b)/sc.length:0;
+      return`<div class="sec-div"><div style="display:flex;align-items:center;gap:6px;width:100%;">
+        <div class="avatar" style="background:${m.color};color:${m.tc};width:22px;height:22px;font-size:9px;">${ini(m.name)}</div>
+        <span style="font-weight:700;">${m.name}</span><span style="font-size:11px;color:var(--text3);">${m.title}</span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--purple);">${avg.toFixed(2)}<span style="font-size:11px;font-weight:400;color:var(--text2);"> / 5.00</span></span>
+        <span style="font-size:11px;color:var(--text3);">(${md.length}건)</span>
+      </div></div>
+      ${md.map(am=>{const s=calcScore(am),w=LW[m.level];return`<div class="card" style="margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <div style="flex:1;"><div style="font-size:14px;font-weight:700;">${am.client.name}&nbsp;<span style="font-weight:400;color:var(--text2);">· ${am.client.company}</span></div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px;">${am.client.projectName} <span class="code-badge" style="margin-left:4px;">${am.evalCode}</span></div></div>
+          <div style="font-size:20px;font-weight:700;color:var(--purple);">${s!==null?s.toFixed(2):'—'}<span style="font-size:12px;font-weight:400;color:var(--text2);"> / 5.00</span></div>
+        </div>
+        ${CRITERIA.map(c=>{const v=am.scores[c.id]||0;return`<div class="rbar-row"><span class="rbar-nm">${c.name}<span style="color:var(--text3);font-size:10px;"> ${Math.round((w[c.id]||0)*100)}%</span></span><div class="bar-t"><div class="bar-f" style="width:${v*20}%;background:${c.bar};"></div></div><span class="rbar-v">${v||'-'}</span></div>`;}).join('')}
+        ${Object.values(am.comments||{}).some(x=>x)?`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">${CRITERIA.filter(c=>am.comments[c.id]).map(c=>`<div style="font-size:12px;margin-bottom:3px;"><span style="color:var(--text3);font-weight:700;">${c.name}:</span><span style="color:var(--text2);margin-left:5px;">${am.comments[c.id]}</span></div>`).join('')}</div>`:''}
+      </div>`;}).join('')}`;}).join('')}
+    ${!doneAM.length?`<div class="card" style="text-align:center;padding:4rem;color:var(--text3);">아직 완료된 평가가 없습니다</div>`:''}`;
+}
+
+/* CLIENT EVAL */
+function rCeval(el){
+  const u=CU, client=CLIENTS.find(c=>c.id===u.clientId);
+  if(!client){el.innerHTML='<div style="padding:2rem;">정보를 찾을 수 없습니다.</div>';return;}
+  const am=client.assignedMembers.find(x=>x.evalCode===u.evalCode);
+  if(!am){el.innerHTML='<div style="padding:2rem;">평가 정보를 찾을 수 없습니다.</div>';return;}
+  const member=MEMBERS.find(m=>m.id===am.memberId);
+  if(!member){el.innerHTML='<div style="padding:2rem;">그룹원 정보를 찾을 수 없습니다.</div>';return;}
+  if(am.status==='done'){
+    el.innerHTML=`<div class="done-wrap"><div class="done-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#27500A" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:8px;">평가가 완료되었습니다</div>
+      <div style="font-size:14px;color:var(--text2);margin-bottom:12px;">${member.name}님 평가에 참여해 주셔서 감사합니다.</div>
+      <span class="code-badge">평가 코드: ${am.evalCode}</span></div>`; return;
+  }
+  const sc=am.scores||{}, cm=am.comments||{}, w=LW[member.level];
+  el.innerHTML=`
+    <div class="pg-hd"><div class="pg-title">프로젝트 평가</div><div class="pg-sub">아래 항목별로 솔직한 평가를 입력해 주세요</div></div>
+    <div class="eval-banner">
+      <div class="ebav" style="background:${member.color};color:${member.tc};">${ini(member.name)}</div>
+      <div class="ebinfo">
+        <h3>${member.name} <span style="font-size:13px;font-weight:400;">${member.title}</span></h3>
+        <p>${client.projectName} · ${client.company}</p>
+        <span class="code-badge" style="margin-top:4px;display:inline-block;">평가 코드: ${am.evalCode}</span>
+      </div>
+    </div>
+    ${CRITERIA.map(c=>`
+      <div class="crit-card">
+        <div class="crit-hd"><div class="crit-nm">${c.name}</div><div class="w-tag">가중 ${Math.round((w[c.id]||0)*100)}%</div></div>
+        <div class="crit-desc">${c.desc}</div>
+        <div class="sg-wrap">${c.scores.map((s,i)=>`<div class="sg-row"><div class="sn sn${i+1}">${i+1}</div><span>${s}</span></div>`).join('')}</div>
+        <div class="stars" id="sr-${c.id}">${[1,2,3,4,5].map(v=>`<div class="star ${(sc[c.id]||0)>=v?'on':''}" onclick="cSetR('${client.id}','${am.evalCode}','${c.id}',${v})" data-v="${v}">★</div>`).join('')}</div>
+        <div class="starlbl" id="sl-${c.id}">${SL[sc[c.id]||0]||'클릭하여 평가해 주세요'}</div>
+        <textarea class="cbox" placeholder="추가 의견 (선택사항)" onchange="cSetC('${client.id}','${am.evalCode}','${c.id}',this.value)">${cm[c.id]||''}</textarea>
+      </div>`).join('')}
+    <div style="display:flex;align-items:center;gap:12px;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+      <button class="btn primary" style="padding:10px 24px;font-size:14px;" onclick="submitEval('${client.id}','${am.evalCode}')">평가 제출</button>
+      <span style="font-size:12px;color:var(--text3);">제출 후에는 수정이 불가합니다</span>
+    </div>`;
+}
+function cSetR(cid,code,crit,val){
+  const c=CLIENTS.find(x=>x.id===cid), am=c?.assignedMembers.find(x=>x.evalCode===code); if(!am) return;
+  if(!am.scores) am.scores={};am.scores[crit]=val;
+  document.querySelectorAll(`#sr-${crit} .star`).forEach(s=>s.classList.toggle('on',parseInt(s.dataset.v)<=val));
+  document.getElementById(`sl-${crit}`).textContent=SL[val];
+}
+function cSetC(cid,code,crit,val){const c=CLIENTS.find(x=>x.id===cid),am=c?.assignedMembers.find(x=>x.evalCode===code);if(!am)return;if(!am.comments)am.comments={};am.comments[crit]=val;}
+function submitEval(cid,code){
+  const c=CLIENTS.find(x=>x.id===cid), am=c?.assignedMembers.find(x=>x.evalCode===code); if(!am) return;
+  const filled=CRITERIA.filter(cr=>(am.scores[cr.id]||0)>0).length;
+  if(filled<CRITERIA.length&&!confirm(`${CRITERIA.length-filled}개 항목이 미입력입니다. 그래도 제출하시겠습니까?`)) return;
+  am.status='done'; rCeval(document.getElementById('main'));
+}
+
+renderLF();
+</script>
+</body>
+</html>
